@@ -1,0 +1,16 @@
+4 layer architecture
+
+UI
+=>componenets
+=>pages
+
+Hook => for managing  state and api layers
+=>hooks
+
+State => data store whatever data that in frontend is checked by this layer 
+=>auth.context.jsx
+=>ai.context.jsx
+
+Api => for communication with backend
+=>services
+  =>auth.api.services

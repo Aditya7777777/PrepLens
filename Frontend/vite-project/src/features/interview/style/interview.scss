@@ -1,0 +1,545 @@
+.interview-results {
+    --results-bg: #080a0f;
+    --results-text: #e8eef8;
+    --results-muted: #8b96a8;
+
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr) 17rem;
+    width: min(100% - 2rem, 96rem);
+    height: calc(100vh - 2rem);
+    margin: 1rem auto;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1.6rem;
+    background:
+        radial-gradient(ellipse 75% 45% at 50% -20%, rgba(232, 59, 121, 0.07), transparent),
+        var(--results-bg);
+    color: var(--results-text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    &__navigation,
+    &__skills {
+        min-width: 0;
+        padding: 2rem 1.35rem;
+        background: rgba(12, 15, 22, 0.78);
+    }
+
+    &__navigation {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100%;
+        overflow: hidden;
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    &__brand {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        margin-bottom: 4.5rem;
+        color: #f7f9fc;
+        font-size: 0.92rem;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    &__brand-mark {
+        display: grid;
+        width: 2.1rem;
+        height: 2.1rem;
+        place-items: center;
+        border-radius: 0.65rem;
+        background: linear-gradient(135deg, #ec1762, #a817e8);
+        box-shadow: 0 4px 16px rgba(236, 23, 98, 0.3);
+        color: #fff;
+        font-size: 0.72rem;
+    }
+
+    &__nav-label,
+    &__eyebrow {
+        color: #f15b91;
+        font-size: 0.66rem;
+        font-weight: 750;
+        letter-spacing: 0.12em;
+    }
+
+    &__nav-label {
+        margin: 0 0 0.85rem 0.65rem;
+    }
+
+    &__nav {
+        display: grid;
+        gap: 0.45rem;
+        margin: 0;
+    }
+
+    &__nav-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        padding: 0.8rem 0.7rem;
+        border: 1px solid transparent;
+        border-radius: 0.7rem;
+        background: transparent;
+        color: #a4afbf;
+        font: inherit;
+        font-size: 0.82rem;
+        text-align: left;
+        cursor: pointer;
+        transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.045);
+            color: #f4f6fa;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #f15b91;
+            outline-offset: 2px;
+        }
+
+        &.is-active {
+            border-color: rgba(241, 91, 145, 0.19);
+            background: linear-gradient(100deg, rgba(232, 59, 121, 0.13), rgba(168, 23, 232, 0.06));
+            color: #fff;
+        }
+    }
+
+    &__nav-number {
+        color: #727d90;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.68rem;
+    }
+
+    &__main {
+        min-width: 0;
+        height: 100%;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: clamp(1.5rem, 3.2vw, 3rem);
+        scrollbar-width: thin;
+        scrollbar-color: rgba(241, 91, 145, 0.45) transparent;
+    }
+
+    &__eyebrow {
+        display: inline-block;
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+
+        h1 {
+            margin: 0.45rem 0 0.5rem;
+            color: #f7f9fc;
+            font-size: clamp(1.55rem, 2.3vw, 2.15rem);
+            font-weight: 740;
+            letter-spacing: -0.035em;
+            line-height: 1.15;
+        }
+
+        p {
+            max-width: 38rem;
+            margin: 0;
+            color: var(--results-muted);
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+    }
+
+    &__score {
+        display: grid;
+        justify-items: center;
+        gap: 0.45rem;
+        flex: 0 0 auto;
+    }
+
+    &__score-ring {
+        position: relative;
+        display: grid;
+        width: 4.4rem;
+        height: 4.4rem;
+        place-items: center;
+        border-radius: 50%;
+        background: conic-gradient(
+            #ef4a85 0 var(--score-angle),
+            rgba(255, 255, 255, 0.1) var(--score-angle) 100%
+        );
+
+        &::before {
+            position: absolute;
+            width: 3.7rem;
+            height: 3.7rem;
+            border-radius: 50%;
+            background: #10131b;
+            content: "";
+        }
+
+        span {
+            z-index: 1;
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 750;
+        }
+
+        small {
+            color: #aeb8c7;
+            font-size: 0.65rem;
+        }
+    }
+
+    &__score-label {
+        color: #9aa5b8;
+        font-size: 0.68rem;
+        white-space: nowrap;
+    }
+
+    &__questions,
+    &__plans {
+        display: grid;
+        gap: 1rem;
+    }
+
+    &__question,
+    &__plan {
+        min-width: 0;
+        padding: 1.25rem 1.35rem;
+        border: 1px solid rgba(255, 255, 255, 0.075);
+        border-radius: 0.95rem;
+        background: linear-gradient(145deg, rgba(20, 24, 33, 0.96), rgba(13, 16, 23, 0.96));
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+    }
+
+    &__question-heading {
+        h2 {
+            margin: 0.5rem 0 0;
+            color: #f0f3f8;
+            font-size: 1rem;
+            font-weight: 650;
+            line-height: 1.55;
+        }
+    }
+
+    &__question-number,
+    &__intention > span,
+    &__plan-day {
+        color: #f15b91;
+        font-size: 0.63rem;
+        font-weight: 750;
+        letter-spacing: 0.1em;
+    }
+
+    &__intention {
+        margin-top: 1rem;
+        padding: 0.85rem 1rem;
+        border-left: 2px solid rgba(241, 91, 145, 0.65);
+        border-radius: 0 0.5rem 0.5rem 0;
+        background: rgba(232, 59, 121, 0.055);
+
+        p {
+            margin: 0.35rem 0 0;
+            color: #aeb8c7;
+            font-size: 0.8rem;
+            line-height: 1.6;
+        }
+    }
+
+    &__answer {
+        margin-top: 0.9rem;
+        color: #dce4f0;
+
+        summary {
+            width: fit-content;
+            color: #f5a1bd;
+            font-size: 0.78rem;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        p {
+            margin: 0.65rem 0 0;
+            color: #9ba7b9;
+            font-size: 0.82rem;
+            line-height: 1.7;
+        }
+    }
+
+    &__plan {
+        display: grid;
+        grid-template-columns: 4.3rem minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    &__plan-day {
+        padding-top: 0.2rem;
+    }
+
+    &__plan-content {
+        h2 {
+            margin: 0;
+            color: #f0f3f8;
+            font-size: 0.96rem;
+            font-weight: 650;
+        }
+
+        ul {
+            display: grid;
+            gap: 0.55rem;
+            margin: 0.85rem 0 0;
+            padding-left: 1.1rem;
+            color: #aeb8c7;
+            font-size: 0.81rem;
+            line-height: 1.6;
+        }
+
+        li::marker {
+            color: #f15b91;
+        }
+    }
+
+    &__skills {
+        height: 100%;
+        overflow-y: auto;
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
+        scrollbar-width: thin;
+        scrollbar-color: rgba(241, 91, 145, 0.45) transparent;
+    }
+
+    &__skills-heading {
+        margin: 2.5rem 0 1.35rem;
+
+        h2 {
+            margin: 0.45rem 0 0.5rem;
+            color: #f7f9fc;
+            font-size: 1.2rem;
+            letter-spacing: -0.02em;
+        }
+
+        p {
+            margin: 0;
+            color: #8792a5;
+            font-size: 0.78rem;
+            line-height: 1.6;
+        }
+    }
+
+    &__skill-list {
+        display: grid;
+        gap: 0.55rem;
+        margin: 0.65rem 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__skill-groups {
+        display: grid;
+        gap: 1.15rem;
+    }
+
+    &__skill-group {
+        h3 {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin: 0;
+            color: #aeb8c7;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: capitalize;
+        }
+
+        h3 span {
+            color: #8792a5;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+
+        &.is-high h3 {
+            color: #f28a8a;
+        }
+
+        &.is-medium h3 {
+            color: #e8c86b;
+        }
+
+        &.is-low h3 {
+            color: #7ed9a8;
+        }
+    }
+
+    &__skill-empty {
+        margin: 0.5rem 0 0;
+        color: #778295;
+        font-size: 0.72rem;
+        line-height: 1.5;
+    }
+
+    &__skill {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.55rem;
+        max-width: 100%;
+        padding: 0.55rem 0.7rem;
+        border: 1px solid rgba(255, 255, 255, 0.075);
+        border-radius: 0.7rem;
+        background: rgba(255, 255, 255, 0.025);
+        color: #dce4f0;
+        font-size: 0.8rem;
+        line-height: 1.45;
+    }
+
+    &__empty {
+        margin: 0;
+        padding: 1.1rem;
+        border: 1px dashed rgba(255, 255, 255, 0.13);
+        border-radius: 0.8rem;
+        color: #8b96a8;
+        font-size: 0.82rem;
+        line-height: 1.6;
+    }
+}
+
+@media (max-width: 1050px) {
+    .interview-results {
+        grid-template-columns: 13rem minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto;
+
+        &__navigation {
+            grid-row: 1 / span 2;
+        }
+
+        &__skills {
+            grid-column: 2;
+            height: 12.5rem;
+            overflow: visible;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 0;
+            padding: 1.5rem clamp(1.5rem, 3.2vw, 3rem);
+        }
+
+        &__skills-heading {
+            margin: 0 0 1rem;
+        }
+
+        &__skill-list {
+            grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+        }
+
+        &__brand {
+            margin-bottom: 3rem;
+        }
+    }
+}
+
+@media (max-width: 680px) {
+    .interview-results {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        width: calc(100% - 1rem);
+        height: calc(100vh - 1rem);
+        margin: 0.5rem auto;
+        border-radius: 1.1rem;
+
+        &__navigation {
+            grid-row: auto;
+            padding: 1rem 1.2rem;
+            border-right: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        &__brand {
+            margin-bottom: 1rem;
+        }
+
+        &__nav-label {
+            margin: 0 0 0.7rem;
+        }
+
+        &__nav {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.35rem;
+            margin-bottom: 0;
+        }
+
+        &__nav-item {
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.65rem 0.4rem;
+            font-size: 0.7rem;
+        }
+
+        &__main {
+            padding: 1.5rem 1.2rem;
+        }
+
+        &__header {
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        &__header p {
+            font-size: 0.8rem;
+        }
+
+        &__score-ring {
+            width: 3.5rem;
+            height: 3.5rem;
+
+            &::before {
+                width: 2.95rem;
+                height: 2.95rem;
+            }
+        }
+
+        &__score-label {
+            font-size: 0.6rem;
+        }
+
+        &__question,
+        &__plan {
+            padding: 1rem;
+        }
+
+        &__skills {
+            grid-column: 1;
+            padding: 1.4rem 1.2rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 0;
+        }
+
+        &__skills-heading {
+            margin-top: 0;
+        }
+    }
+}
+
+@media (max-width: 390px) {
+    .interview-results {
+        &__nav-number {
+            display: none;
+        }
+
+        &__nav-item {
+            font-size: 0.64rem;
+        }
+
+        &__header {
+            flex-direction: column-reverse;
+        }
+
+        &__score {
+            grid-template-columns: auto auto;
+            align-items: center;
+        }
+    }
+}
