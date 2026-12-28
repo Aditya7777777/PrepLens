@@ -63,37 +63,6 @@ PrepLens simplifies this process by using AI to evaluate candidate profiles agai
    - Skill Gaps
    - Preparation Plan
 
-## Project Structure
-
-```text
-PrepLens/
-│
-├── Backend/
-│   ├── controllers/
-│   ├── models/
-│   ├── routes/
-│   ├── middlewares/
-│   ├── services/
-│   ├── config/
-│   ├── uploads/
-│   ├── app.js
-│   └── server.js
-│
-├── Frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── hooks/
-│   │   ├── context/
-│   │   ├── services/
-│   │   └── styles/
-│   └── package.json
-│
-└── README.md
-```
-
-*Note: The directory structure above is illustrative. Adjust it to match your actual project structure.*
-
 ## Getting Started
 
 ### Prerequisites
