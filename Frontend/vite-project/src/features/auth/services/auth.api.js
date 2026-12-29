@@ -1,7 +1,11 @@
 import axios from "axios";
 
 const api = axios.create({
+<<<<<<< HEAD
     baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:3000",
+=======
+    baseURL:"https://preplens-5qni.onrender.com",
+>>>>>>> abc8fc9d67222412b186bd3693f8b21ae83bc830
     withCredentials:true
 })
 
@@ -28,5 +32,13 @@ export async function logout(){
 export async function getMe(){
     const response = await api.get("/api/auth/get-me")
 
+<<<<<<< HEAD
     return response.data
 }
+=======
+       return response.data
+    }catch(err){
+      console.log(err)
+    }
+}
+>>>>>>> abc8fc9d67222412b186bd3693f8b21ae83bc830
