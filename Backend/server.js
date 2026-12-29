@@ -9,9 +9,8 @@ async function startServer() {
     try {
         await connectToDB();
     } catch {
-        console.error("Failed to connect to MongoDB. Check MONGODB_URI and database availability.");
-        process.exitCode = 1;
-        return;
+        console.error("MongoDB Connection Error:", error);
+        process.exit(1);
     }
 
     app.listen(PORT, "0.0.0.0", () => {
