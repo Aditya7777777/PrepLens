@@ -8,7 +8,7 @@ const PORT = Number(process.env.PORT) || 3000;
 async function startServer() {
     try {
         await connectToDB();
-    } catch {
+    } catch (error){
         console.error("MongoDB Connection Error:", error);
         process.exit(1);
     }
