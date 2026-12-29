@@ -26,7 +26,6 @@ export  const useAuth= () =>{
         }
     }
 
-<<<<<<< HEAD
     useEffect(() =>{
         const getAndSetUser = async()=>{
             try{
@@ -46,7 +45,5 @@ export  const useAuth= () =>{
         getAndSetUser()
     }, [setLoading, setUser])
 
-=======
->>>>>>> abc8fc9d67222412b186bd3693f8b21ae83bc830
     return {user,loading,handleRegister,handleLogin,handleLogout}
 }

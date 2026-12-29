@@ -9,11 +9,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
 app.use(cors({
-<<<<<<< HEAD
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
-=======
-    origin: "https://prep-lens-57rk.onrender.com",
->>>>>>> abc8fc9d67222412b186bd3693f8b21ae83bc830
+    origin: " http://localhost:5173",
     credentials: true
 }));
 
