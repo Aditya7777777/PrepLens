@@ -8,4 +8,9 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server: {
+    allowedHosts: [
+      'prep-lens-57rk.onrender.com'
+    ]
+  }
 })
