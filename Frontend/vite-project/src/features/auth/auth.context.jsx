@@ -1,6 +1,4 @@
-import { createContext,useEffect} from "react";
-import { useState } from "react";
-import { getMe } from "./services/auth.api";
+import { createContext, useState } from "react";
 
 export const  AuthContext = createContext()
 

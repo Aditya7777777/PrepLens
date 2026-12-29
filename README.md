@@ -92,9 +92,9 @@ Create a `.env` file in the Backend directory:
 
 ```env
 PORT=3000
-MONGO_URI=your_mongodb_connection_string
+MONGODB_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
-GEMINI_API_KEY=your_gemini_api_key
+GOOGLE_GENAI_API_KEY=your_gemini_api_key
 ```
 
 Start the backend server:
@@ -118,6 +118,20 @@ The application will be available at:
 ```text
 http://localhost:5173
 ```
+
+### Deploying on Render
+
+The root `render.yaml` defines the frontend static site and backend web service.
+Create a new Render Blueprint from this repository, then provide the requested
+`MONGODB_URI`, `JWT_SECRET`, and `GOOGLE_GENAI_API_KEY` values for the backend.
+The frontend is configured to call the Render API service, and its rewrite rule
+keeps client-side routes such as `/login` and `/app` working on refresh.
+
+For separate manual deployments, use `Frontend/vite-project` as the static-site
+root directory with `npm ci && npm run build` and `dist` as the publish directory.
+Set `VITE_API_BASE_URL` to the backend URL. Deploy `Backend` as a Node web service
+with `npm install` and `npm start`; set `FRONTEND_URL` to the frontend origin and
+provide the same three backend secrets.
 
 ## AI Report Structure
 

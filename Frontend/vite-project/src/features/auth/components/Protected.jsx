@@ -5,7 +5,11 @@ const Protected = ({children})=>{
     const {loading,user} = useAuth()     
 
         if(loading){
-            return(<main><h1>Loading.....</h1></main>)
+            return (
+                <main className="loading-screen" role="status">
+                    <h1>Loading your workspace...</h1>
+                </main>
+            )
         }
 
         if(!user){
